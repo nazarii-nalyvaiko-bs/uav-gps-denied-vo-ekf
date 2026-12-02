@@ -58,14 +58,26 @@ Directly parses ArduCopter `.BIN` flight logs via `pymavlink` (`MODE`, `ERR`, `C
 ## 4. Mathematical Formulation (`src/es_ekf.py`)
 
 - **State vector (Local NED):**
-  $$\mathbf{x} = [p_N, p_E, p_D, \; v_N, v_E, v_D, \; b_{aN}, b_{aE}, b_{aD}]^T \in \mathbb{R}^9$$
-  Explicitly estimating accelerometer bias $\mathbf{b}_a$ is essential: without bias observability, a modest $0.07\,\text{m/s}^2$ MEMS bias produces $\frac{1}{2} b_a t^2 \approx 87\,\text{m}$ drift over 50 s of GPS denial.
+
+```math
+\mathbf{x} = [p_N, p_E, p_D, v_N, v_E, v_D, b_{aN}, b_{aE}, b_{aD}]^T \in \mathbb{R}^9
+```
+
+  Explicitly estimating accelerometer bias $\mathbf{b}_a$ is essential: without bias observability, a modest $0.07\ \text{m/s}^2$ MEMS bias produces $\frac{1}{2} b_a t^2 \approx 87\ \text{m}$ drift over 50 s of GPS denial.
 - **Joseph-stabilized Cholesky update:** Innovation covariance $S = H P H^T + R$ is factored via Cholesky ($S = L L^T$, avoiding explicit matrix inversion) to compute both Kalman gain $K$ and Normalized Innovation Squared (NIS):
-  $$d_M^2 = \mathbf{y}^T S^{-1} \mathbf{y} = \|L^{-1}\mathbf{y}\|_2^2$$
+
+```math
+d_M^2 = \mathbf{y}^T S^{-1} \mathbf{y} = \lVert L^{-1}\mathbf{y} \rVert_2^2
+```
+
 - **Two-layer visual fault rejection:**
   1. **Pre-filter texture gate:** Rejects frames with `< 15` RANSAC inliers or `< 25%` inlier ratio (prevents poisoning velocity states over water/fog).
   2. **Chi-square Mahalanobis gate:** Rejects deceptive high-inlier outliers (e.g., moving convoy filling the camera FOV or gimbal glitch) whenever $d_M^2 > \chi^2_{2, 0.99} = 9.210$.
-  3. **Adaptive covariance scaling:** $\sigma_{\text{VO}} = \sigma_0 \cdot \frac{1}{\max(\text{inlier\_ratio}, 0.25)} \cdot (1 + 3 \cdot \Delta t_{\text{delay}})$.
+  3. **Adaptive covariance scaling:**
+
+```math
+\sigma_{\mathrm{VO}} = \sigma_0 \cdot \frac{1}{\max(r_{\mathrm{inlier}}, 0.25)} \cdot (1 + 3 \cdot \Delta t_{\mathrm{delay}})
+```
 
 ---
 
