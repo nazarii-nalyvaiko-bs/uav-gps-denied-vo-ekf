@@ -1,0 +1,351 @@
+[
+  {
+    "file": "00000001.BIN",
+    "duration_s": 76.6,
+    "max_alt_m": 20.09,
+    "peak_vibe_ms2": {
+      "x": 0.05,
+      "y": 0.03,
+      "z": 1.43
+    },
+    "imu_clip_count": 0,
+    "max_ekf4_innov": {
+      "SV": 0.05,
+      "SP": 0.03,
+      "SH": 0.0,
+      "SM": 0.02
+    },
+    "ekf_innov_breach_samples": 0,
+    "gps_sats_range": [
+      10,
+      10
+    ],
+    "gps_drop_events": 0,
+    "modes": [
+      {
+        "t_s": 0.0,
+        "mode": "4"
+      },
+      {
+        "t_s": 0.0,
+        "mode": "4"
+      },
+      {
+        "t_s": 26.36,
+        "mode": "6"
+      }
+    ],
+    "errors": [],
+    "severity": "PASS",
+    "findings": [
+      "NOMINAL_FLIGHT (no EKF/GPS/vibration faults)"
+    ]
+  },
+  {
+    "file": "00000002.BIN",
+    "duration_s": 1275.1,
+    "max_alt_m": 34.31,
+    "peak_vibe_ms2": {
+      "x": 26.43,
+      "y": 0.39,
+      "z": 11.76
+    },
+    "imu_clip_count": 0,
+    "max_ekf4_innov": {
+      "SV": 0.3,
+      "SP": 0.12,
+      "SH": 0.01,
+      "SM": 0.69
+    },
+    "ekf_innov_breach_samples": 0,
+    "gps_sats_range": [
+      3,
+      10
+    ],
+    "gps_drop_events": 1,
+    "modes": [
+      {
+        "t_s": 0.0,
+        "mode": "4"
+      },
+      {
+        "t_s": 0.0,
+        "mode": "4"
+      },
+      {
+        "t_s": 231.78,
+        "mode": "4"
+      },
+      {
+        "t_s": 243.2,
+        "mode": "4"
+      },
+      {
+        "t_s": 262.66,
+        "mode": "6"
+      },
+      {
+        "t_s": 273.42,
+        "mode": "9"
+      },
+      {
+        "t_s": 412.14,
+        "mode": "4"
+      },
+      {
+        "t_s": 412.24,
+        "mode": "4"
+      },
+      {
+        "t_s": 919.01,
+        "mode": "4"
+      },
+      {
+        "t_s": 919.02,
+        "mode": "4"
+      },
+      {
+        "t_s": 919.02,
+        "mode": "4"
+      },
+      {
+        "t_s": 995.22,
+        "mode": "3"
+      },
+      {
+        "t_s": 1001.4,
+        "mode": "9"
+      },
+      {
+        "t_s": 1084.01,
+        "mode": "4"
+      },
+      {
+        "t_s": 1084.11,
+        "mode": "4"
+      },
+      {
+        "t_s": 1157.33,
+        "mode": "4"
+      },
+      {
+        "t_s": 1199.6,
+        "mode": "4"
+      },
+      {
+        "t_s": 1260.2,
+        "mode": "4"
+      }
+    ],
+    "errors": [
+      {
+        "t_s": 1001.3,
+        "subsys_id": 24,
+        "subsys": "EKF_PRIMARY",
+        "ecode": 1
+      },
+      {
+        "t_s": 1001.4,
+        "subsys_id": 16,
+        "subsys": "EKF_CHECK",
+        "ecode": 2
+      },
+      {
+        "t_s": 1001.4,
+        "subsys_id": 17,
+        "subsys": "FAILSAFE_EKF",
+        "ecode": 1
+      },
+      {
+        "t_s": 1016.36,
+        "subsys_id": 10,
+        "subsys": "SUBSYS_10",
+        "ecode": 17
+      },
+      {
+        "t_s": 1017.69,
+        "subsys_id": 10,
+        "subsys": "SUBSYS_10",
+        "ecode": 17
+      },
+      {
+        "t_s": 1019.02,
+        "subsys_id": 10,
+        "subsys": "SUBSYS_10",
+        "ecode": 17
+      },
+      {
+        "t_s": 1045.42,
+        "subsys_id": 24,
+        "subsys": "EKF_PRIMARY",
+        "ecode": 0
+      }
+    ],
+    "severity": "FAIL",
+    "findings": [
+      "GPS_LOSS_DETECTED (drops=1, min_sats=3)",
+      "EKF_FAILSAFE_TRIGGERED"
+    ]
+  },
+  {
+    "file": "00000003.BIN",
+    "duration_s": 1311.6,
+    "max_alt_m": 42.92,
+    "peak_vibe_ms2": {
+      "x": 0.06,
+      "y": 0.04,
+      "z": 1.74
+    },
+    "imu_clip_count": 0,
+    "max_ekf4_innov": {
+      "SV": 0.06,
+      "SP": 0.03,
+      "SH": 0.01,
+      "SM": 0.03
+    },
+    "ekf_innov_breach_samples": 0,
+    "gps_sats_range": [
+      10,
+      10
+    ],
+    "gps_drop_events": 0,
+    "modes": [
+      {
+        "t_s": 0.0,
+        "mode": "4"
+      },
+      {
+        "t_s": 0.0,
+        "mode": "4"
+      },
+      {
+        "t_s": 67.2,
+        "mode": "17"
+      },
+      {
+        "t_s": 67.31,
+        "mode": "4"
+      },
+      {
+        "t_s": 75.02,
+        "mode": "6"
+      },
+      {
+        "t_s": 78.86,
+        "mode": "9"
+      },
+      {
+        "t_s": 114.78,
+        "mode": "4"
+      },
+      {
+        "t_s": 114.88,
+        "mode": "4"
+      },
+      {
+        "t_s": 161.05,
+        "mode": "4"
+      },
+      {
+        "t_s": 161.05,
+        "mode": "4"
+      },
+      {
+        "t_s": 162.07,
+        "mode": "3"
+      },
+      {
+        "t_s": 290.54,
+        "mode": "6"
+      },
+      {
+        "t_s": 421.33,
+        "mode": "4"
+      },
+      {
+        "t_s": 421.43,
+        "mode": "4"
+      },
+      {
+        "t_s": 422.06,
+        "mode": "3"
+      },
+      {
+        "t_s": 437.17,
+        "mode": "17"
+      },
+      {
+        "t_s": 437.27,
+        "mode": "4"
+      },
+      {
+        "t_s": 444.75,
+        "mode": "4"
+      },
+      {
+        "t_s": 454.51,
+        "mode": "4"
+      },
+      {
+        "t_s": 530.39,
+        "mode": "4"
+      },
+      {
+        "t_s": 530.4,
+        "mode": "4"
+      },
+      {
+        "t_s": 530.42,
+        "mode": "4"
+      },
+      {
+        "t_s": 532.72,
+        "mode": "4"
+      },
+      {
+        "t_s": 532.72,
+        "mode": "4"
+      },
+      {
+        "t_s": 532.73,
+        "mode": "4"
+      },
+      {
+        "t_s": 538.81,
+        "mode": "3"
+      },
+      {
+        "t_s": 1271.02,
+        "mode": "4"
+      },
+      {
+        "t_s": 1290.82,
+        "mode": "3"
+      }
+    ],
+    "errors": [
+      {
+        "t_s": 9.2,
+        "subsys_id": 10,
+        "subsys": "SUBSYS_10",
+        "ecode": 3
+      },
+      {
+        "t_s": 10.53,
+        "subsys_id": 10,
+        "subsys": "SUBSYS_10",
+        "ecode": 3
+      },
+      {
+        "t_s": 11.86,
+        "subsys_id": 10,
+        "subsys": "SUBSYS_10",
+        "ecode": 3
+      }
+    ],
+    "severity": "PASS",
+    "findings": [
+      "NOMINAL_FLIGHT (no EKF/GPS/vibration faults)"
+    ]
+  }
+]
